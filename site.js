@@ -210,8 +210,6 @@
     const bizItems = list.map((b) => (linked(b)
       ? `<li><a href="${esc(linkFor(b.url))}">${esc(footName(b))}</a>${tagFor(b) ? ' ' + tagFor(b) : ''}</li>`
       : `<li><span class="footer-soon">${esc(footName(b))}</span> <span class="tag">${esc(navText.comingSoon)}</span></li>`)).join('');
-    // the VCAA line goes wherever the footer mentions KB Study Guides or VCE
-    const vce = list.some((b) => /aceguides|\bvce\b/i.test(b.name)) && filled(f.vceTrademark);
     const cur = (p) => (page === p ? ' aria-current="page"' : '');
     return `<footer class="footer" id="site-footer">
   <div class="container">
@@ -244,7 +242,6 @@
     <div class="footer-bottom">
       <p>${esc(fill(f.copyright || '© {year} {name}. Based in {location}.', cfg))}</p>
       ${filled(abn) ? `<p>${esc(f.abnLabel || 'ABN')} ${esc(abn.trim())}</p>` : ''}
-      ${vce ? `<p>${esc(f.vceTrademark)}</p>` : ''}
     </div>
   </div>
 </footer>`;

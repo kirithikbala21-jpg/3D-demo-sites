@@ -1,3 +1,10 @@
+# Changes: KB Study Guides removed (30 December 2026)
+- The shop page, free samples, covers, prices and Stripe links are off the site. `/aceguides` now goes to the home page (`_redirects`).
+- Home, Businesses, About, FAQ, Contact, Credits, the sign-up text, the footer, the sitemap and `site.config.json` no longer mention it.
+- The empty "More coming" niche now also shows on Home.
+- Terms, Refunds and Privacy keep a short note for anyone who already bought a guide.
+- Everything removed is still in git history before this commit.
+
 # Changes: paused guides (30 October 2026)
 - New `aceguides.paused` list in `site.config.json`: `y10-history`, `y10-economics` and `bundle-y10`. Those cards show a disabled "Being updated, back soon" button and keep "Notify me". The label wraps onto two lines on narrow cards, so it is never cut off.
 - Their Stripe links stay in the config. Take a key off `paused` and rebuild to turn the guide back on.

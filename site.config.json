@@ -13,53 +13,6 @@
   },
   "businesses": [
     {
-      "name": "KB Study Guides",
-      "description": "Revision guides for Year 10 and VCE students, with bundles for each year level.",
-      "status": "live",
-      "url": "aceguides",
-      "ctaLabel": "Shop guides",
-      "image": [
-        "img/aceguides/year10-maths.webp",
-        "img/aceguides/year10-science.webp",
-        "img/aceguides/vce34-biology.webp",
-        "img/aceguides/vce34-english.webp",
-        "img/aceguides/vce34-maths-methods.webp"
-      ],
-      "imageAlt": [
-        "KB Study Guides Year 10 Maths study guide cover",
-        "KB Study Guides Year 10 Science study guide cover",
-        "KB Study Guides VCE Biology Units 3 & 4 study guide cover",
-        "KB Study Guides VCE English Units 3 & 4 study guide cover",
-        "KB Study Guides VCE Maths Methods Units 3 & 4 study guide cover"
-      ],
-      "imageSize": [
-        720,
-        960
-      ],
-      "previews": {
-        "label": "See inside",
-        "frame": "cover",
-        "size": [
-          720,
-          960
-        ],
-        "items": [
-          {
-            "src": "img/aceguides/year10-maths.webp",
-            "alt": "KB Study Guides Year 10 Maths study guide cover"
-          },
-          {
-            "src": "img/aceguides/vce34-biology.webp",
-            "alt": "KB Study Guides VCE Biology Units 3 & 4 study guide cover"
-          },
-          {
-            "src": "img/aceguides/vce34-english.webp",
-            "alt": "KB Study Guides VCE English Units 3 & 4 study guide cover"
-          }
-        ]
-      }
-    },
-    {
       "name": "KB Web Designs",
       "shortName": "KB Web Designs",
       "description": "Premium sites for local businesses.",
@@ -98,7 +51,7 @@
       }
     }
   ],
-  "showMoreComingCard": false,
+  "showMoreComingCard": true,
   "formAccessKey": "bb65a269-46ad-477f-8a41-c2262b203c2f",
   "basePath": "/",
   "siteUrl": "https://kbventures.com.au/",
@@ -106,12 +59,11 @@
   "legal": {
     "tradingName": "KB Ventures",
     "brands": [
-      "KB Study Guides",
       "KB Web Designs"
     ],
     "contactEmail": "kb.ventures@outlook.com",
     "state": "Victoria, Australia",
-    "lastUpdated": "29 October 2026"
+    "lastUpdated": "30 December 2026"
   },
   "nav": {
     "businesses": "Businesses",
@@ -140,7 +92,6 @@
     "refunds": "Refunds",
     "copyright": "© {year} {name}. Based in {location}.",
     "abnLabel": "ABN",
-    "vceTrademark": "VCE® is a registered trademark of the VCAA.",
     "socialLabel": "{name} on {network}",
     "legal": "Legal",
     "howWeWork": "How we work",
@@ -153,7 +104,7 @@
       "line": "Based in {location}.",
       "primary": "Our businesses",
       "secondary": "Get in touch",
-      "intro": "Study guides for Victorian students. Websites for local businesses. More on the way."
+      "intro": "Websites for local businesses. More on the way."
     },
     "businesses": {
       "title": "Our businesses.",
@@ -230,7 +181,6 @@
     "topic": "What’s it about?",
     "topics": [
       "General question",
-      "KB Study Guides",
       "KB Web Designs",
       "Partnership",
       "Other"
@@ -312,7 +262,7 @@
     },
     {
       "q": "Which business should I contact about what?",
-      "a": "KB Study Guides is for study guides for Year 10 and VCE students. KB Web Designs is for websites for local businesses. If you are not sure, choose General question on the contact form and we will point you the right way.",
+      "a": "KB Web Designs is for websites for local businesses. For anything else, choose General question on the contact form and we will point you the right way.",
       "links": [
         {
           "text": "contact form",
@@ -365,16 +315,6 @@
       ]
     },
     {
-      "q": "How do I buy an KB study guide?",
-      "a": "Choose your guide on the KB Study Guides page and pay securely with Stripe. We email the guide to you after payment.",
-      "links": [
-        {
-          "text": "KB Study Guides page",
-          "href": "aceguides"
-        }
-      ]
-    },
-    {
       "q": "How do I get a website made?",
       "a": "Choose KB Web Designs on the contact form and tell us about your business. We will reply within 1 business day to talk about it.",
       "links": [
@@ -390,7 +330,7 @@
     },
     {
       "q": "How do I get updates?",
-      "a": "Sign up for updates on the home page. We will email you about new KB study guides and when a new business launches.",
+      "a": "Sign up for updates on the home page. We will email you when a new business launches.",
       "links": [
         {
           "text": "Sign up for updates",
@@ -403,28 +343,23 @@
     "title": "Latest.",
     "items": [
       {
-        "label": "KB Study Guides",
-        "text": "Free samples for every guide",
+        "label": "KB Web Designs",
+        "text": "KB Web Designs has its own website",
         "date": "Nov 2026",
-        "link": "aceguides",
-        "linkLabel": "Look inside"
-      },
-      {
-        "label": "KB Study Guides",
-        "text": "KB study guides are now on sale",
-        "date": "Oct 2026",
-        "link": "aceguides",
-        "linkLabel": "Shop guides"
-      },
-      {
-        "label": "KB Study Guides",
-        "text": "21 study guides written for KB Study Guides",
-        "date": "Oct 2026"
+        "link": "https://web.kbventures.com.au/",
+        "linkLabel": "Visit the site"
       },
       {
         "label": "KB Web Designs",
         "text": "6 concept websites built for local businesses",
         "date": "Oct 2026"
+      },
+      {
+        "label": "KB Ventures",
+        "text": "Contact form launched",
+        "date": "Oct 2026",
+        "link": "contact",
+        "linkLabel": "Get in touch"
       }
     ]
   },
@@ -522,7 +457,7 @@
   },
   "signup": {
     "title": "Get updates.",
-    "text": "Be first to know about new KB study guides and when new businesses launch.",
+    "text": "Be first to know when new businesses launch.",
     "emailLabel": "Email",
     "button": "Notify me",
     "sending": "Sending…",
@@ -601,10 +536,6 @@
       },
       {
         "date": "Oct 2026",
-        "text": "21 KB study guides written"
-      },
-      {
-        "date": "Oct 2026",
         "text": "KB Web Designs named"
       },
       {
@@ -614,334 +545,8 @@
       {
         "date": "Oct 2026",
         "text": "Contact form launched"
-      },
-      {
-        "date": "Oct 2026",
-        "text": "KB study guides on sale"
       }
     ]
-  },
-  "aceguides": {
-    "title": "KB Study Guides.",
-    "lead": "Study guides for Year 10 and VCE students.",
-    "insideTitle": "Inside every guide",
-    "inside": [
-      "Clear explanations",
-      "Worked examples",
-      "A practice exam",
-      "Full worked solutions",
-      "A revision plan",
-      "A one-page summary"
-    ],
-    "currency": "AUD",
-    "buy": "Buy now",
-    "comingSoon": "Coming soon",
-    "notify": "Notify me",
-    "notifyHref": "/#updates",
-    "paused": [
-      "y10-history",
-      "y10-economics",
-      "bundle-y10"
-    ],
-    "pausedLabel": "Being updated, back soon",
-    "newTab": "(opens in a new tab)",
-    "samples": [
-      "y10-maths",
-      "y10-science",
-      "y10-english",
-      "y10-history",
-      "y10-economics",
-      "y11-english",
-      "y11-methods",
-      "y11-biology",
-      "y11-chemistry",
-      "y11-physics",
-      "y11-business",
-      "y11-economics",
-      "y11-history",
-      "y12-english",
-      "y12-methods",
-      "y12-biology",
-      "y12-chemistry",
-      "y12-physics",
-      "y12-business",
-      "y12-economics",
-      "y12-history"
-    ],
-    "samplePath": "aceguides/samples/{key}.pdf",
-    "sampleLabel": "Free sample (PDF)",
-    "samplesNote": "Look inside before you buy: every guide has a free sample (PDF).",
-    "groups": [
-      {
-        "title": "Year 10",
-        "products": [
-          {
-            "key": "y10-maths",
-            "subject": "Maths",
-            "level": "Year 10",
-            "price": 9.99,
-            "link": "https://buy.stripe.com/eVq28seoOgbWaeIcSy4Rq0o",
-            "cover": "img/aceguides/year10-maths.webp",
-            "coverAlt": "KB Study Guides Year 10 Maths study guide cover"
-          },
-          {
-            "key": "y10-science",
-            "subject": "Science",
-            "level": "Year 10",
-            "price": 9.99,
-            "link": "https://buy.stripe.com/7sYbJ280q2l6gD6g4K4Rq0p",
-            "cover": "img/aceguides/year10-science.webp",
-            "coverAlt": "KB Study Guides Year 10 Science study guide cover"
-          },
-          {
-            "key": "y10-english",
-            "subject": "English",
-            "level": "Year 10",
-            "price": 9.99,
-            "link": "https://buy.stripe.com/9B6eVea8y8Ju5Ys2dU4Rq0l",
-            "cover": "img/aceguides/year10-english.webp",
-            "coverAlt": "KB Study Guides Year 10 English study guide cover"
-          },
-          {
-            "key": "y10-history",
-            "subject": "History",
-            "level": "Year 10",
-            "price": 9.99,
-            "link": "https://buy.stripe.com/6oUcN6a8y3pa72wf0G4Rq0k",
-            "cover": "img/aceguides/year10-history.webp",
-            "coverAlt": "KB Study Guides Year 10 History study guide cover"
-          },
-          {
-            "key": "y10-economics",
-            "subject": "Economics and Business",
-            "level": "Year 10",
-            "price": 9.99,
-            "link": "https://buy.stripe.com/dRm4gAgwW5xi0E8aKq4Rq0j",
-            "cover": "img/aceguides/year10-economics-business.webp",
-            "coverAlt": "KB Study Guides Year 10 Economics and Business study guide cover"
-          }
-        ]
-      },
-      {
-        "title": "VCE Units 1 and 2",
-        "products": [
-          {
-            "key": "y11-english",
-            "subject": "English",
-            "level": "VCE Units 1 and 2",
-            "price": 14.99,
-            "link": "https://buy.stripe.com/fZu5kE3Ka9NyaeI9Gm4Rq0q",
-            "cover": "img/aceguides/vce12-english.webp",
-            "coverAlt": "KB Study Guides VCE English Units 1 & 2 study guide cover"
-          },
-          {
-            "key": "y11-methods",
-            "subject": "Mathematical Methods",
-            "level": "VCE Units 1 and 2",
-            "price": 14.99,
-            "link": "https://buy.stripe.com/8x2fZi0xY9Ny5Ys8Ci4Rq0r",
-            "cover": "img/aceguides/vce12-maths-methods.webp",
-            "coverAlt": "KB Study Guides VCE Mathematical Methods Units 1 & 2 study guide cover"
-          },
-          {
-            "key": "y11-biology",
-            "subject": "Biology",
-            "level": "VCE Units 1 and 2",
-            "price": 14.99,
-            "link": "https://buy.stripe.com/8x214o4Oe0cY0E805M4Rq0s",
-            "cover": "img/aceguides/vce12-biology.webp",
-            "coverAlt": "KB Study Guides VCE Biology Units 1 & 2 study guide cover"
-          },
-          {
-            "key": "y11-chemistry",
-            "subject": "Chemistry",
-            "level": "VCE Units 1 and 2",
-            "price": 14.99,
-            "link": "https://buy.stripe.com/aFa3cw0xY7FqeuYdWC4Rq0t",
-            "cover": "img/aceguides/vce12-chemistry.webp",
-            "coverAlt": "KB Study Guides VCE Chemistry Units 1 & 2 study guide cover"
-          },
-          {
-            "key": "y11-physics",
-            "subject": "Physics",
-            "level": "VCE Units 1 and 2",
-            "price": 14.99,
-            "link": "https://buy.stripe.com/bJe8wQ6Wm5xi86A8Ci4Rq0u",
-            "cover": "img/aceguides/vce12-physics.webp",
-            "coverAlt": "KB Study Guides VCE Physics Units 1 & 2 study guide cover"
-          },
-          {
-            "key": "y11-business",
-            "subject": "Business Management",
-            "level": "VCE Units 1 and 2",
-            "price": 14.99,
-            "link": "https://buy.stripe.com/00w00kgwWbVG9aE2dU4Rq0v",
-            "cover": "img/aceguides/vce12-business-management.webp",
-            "coverAlt": "KB Study Guides VCE Business Management Units 1 & 2 study guide cover"
-          },
-          {
-            "key": "y11-economics",
-            "subject": "Economics",
-            "level": "VCE Units 1 and 2",
-            "price": 14.99,
-            "link": "https://buy.stripe.com/7sYbJ2cgG4te4UobOu4Rq0w",
-            "cover": "img/aceguides/vce12-economics.webp",
-            "coverAlt": "KB Study Guides VCE Economics Units 1 & 2 study guide cover"
-          },
-          {
-            "key": "y11-history",
-            "subject": "Modern History",
-            "level": "VCE Units 1 and 2",
-            "price": 14.99,
-            "link": "https://buy.stripe.com/6oUdRaa8y3paeuYbOu4Rq0x",
-            "cover": "img/aceguides/vce12-modern-history.webp",
-            "coverAlt": "KB Study Guides VCE Modern History Units 1 & 2 study guide cover"
-          }
-        ]
-      },
-      {
-        "title": "VCE Units 3 and 4",
-        "products": [
-          {
-            "key": "y12-english",
-            "subject": "English",
-            "level": "VCE Units 3 and 4",
-            "price": 19.99,
-            "link": "https://buy.stripe.com/fZu28s1C25xi1IcaKq4Rq0y",
-            "cover": "img/aceguides/vce34-english.webp",
-            "coverAlt": "KB Study Guides VCE English Units 3 & 4 study guide cover"
-          },
-          {
-            "key": "y12-methods",
-            "subject": "Mathematical Methods",
-            "level": "VCE Units 3 and 4",
-            "price": 19.99,
-            "link": "https://buy.stripe.com/dRmcN6eoO4te3QkcSy4Rq0z",
-            "cover": "img/aceguides/vce34-maths-methods.webp",
-            "coverAlt": "KB Study Guides VCE Mathematical Methods Units 3 & 4 study guide cover"
-          },
-          {
-            "key": "y12-biology",
-            "subject": "Biology",
-            "level": "VCE Units 3 and 4",
-            "price": 19.99,
-            "link": "https://buy.stripe.com/fZu6oI80q4tecmQ4m24Rq0A",
-            "cover": "img/aceguides/vce34-biology.webp",
-            "coverAlt": "KB Study Guides VCE Biology Units 3 & 4 study guide cover"
-          },
-          {
-            "key": "y12-chemistry",
-            "subject": "Chemistry",
-            "level": "VCE Units 3 and 4",
-            "price": 19.99,
-            "link": "https://buy.stripe.com/aFa00kfsS6Bm0E819Q4Rq0B",
-            "cover": "img/aceguides/vce34-chemistry.webp",
-            "coverAlt": "KB Study Guides VCE Chemistry Units 3 & 4 study guide cover"
-          },
-          {
-            "key": "y12-physics",
-            "subject": "Physics",
-            "level": "VCE Units 3 and 4",
-            "price": 19.99,
-            "link": "https://buy.stripe.com/14A6oI0xY1h24UoaKq4Rq0C",
-            "cover": "img/aceguides/vce34-physics.webp",
-            "coverAlt": "KB Study Guides VCE Physics Units 3 & 4 study guide cover"
-          },
-          {
-            "key": "y12-business",
-            "subject": "Business Management",
-            "level": "VCE Units 3 and 4",
-            "price": 19.99,
-            "link": "https://buy.stripe.com/6oU5kEdkK9Ny1Ic8Ci4Rq0D",
-            "cover": "img/aceguides/vce34-business-management.webp",
-            "coverAlt": "KB Study Guides VCE Business Management Units 3 & 4 study guide cover"
-          },
-          {
-            "key": "y12-economics",
-            "subject": "Economics",
-            "level": "VCE Units 3 and 4",
-            "price": 19.99,
-            "link": "https://buy.stripe.com/8x228sa8y3padqUbOu4Rq0E",
-            "cover": "img/aceguides/vce34-economics.webp",
-            "coverAlt": "KB Study Guides VCE Economics Units 3 & 4 study guide cover"
-          },
-          {
-            "key": "y12-history",
-            "subject": "History: Revolutions",
-            "level": "VCE Units 3 and 4",
-            "price": 19.99,
-            "link": "https://buy.stripe.com/cNi28sa8y9Ny9aEdWC4Rq0F",
-            "cover": "img/aceguides/vce34-revolutions.webp",
-            "coverAlt": "KB Study Guides VCE History: Revolutions Units 3 & 4 study guide cover"
-          }
-        ]
-      },
-      {
-        "title": "Bundles",
-        "products": [
-          {
-            "key": "bundle-y11",
-            "subject": "VCE Units 1 and 2 bundle",
-            "level": "Bundle",
-            "price": 69.99,
-            "link": "https://buy.stripe.com/28E14o5Si8Ju2MgaKq4Rq0G"
-          },
-          {
-            "key": "bundle-y12",
-            "subject": "VCE Units 3 and 4 bundle",
-            "level": "Bundle",
-            "price": 89.99,
-            "link": "https://buy.stripe.com/3cI14o1C29Ny0E82dU4Rq0H"
-          },
-          {
-            "key": "bundle-y10",
-            "subject": "Year 10 bundle",
-            "level": "Bundle",
-            "price": 29.99,
-            "link": "https://buy.stripe.com/6oU14ocgG0cY4Uog4K4Rq0i"
-          }
-        ]
-      }
-    ],
-    "delivery": "Emailed to you within a few hours of payment.",
-    "questions": "Questions? Contact us",
-    "questionsLink": "contact?topic=aceguides",
-    "policies": [
-      {
-        "text": "Refunds",
-        "href": "legal/refunds"
-      },
-      {
-        "text": "Terms",
-        "href": "legal/terms"
-      },
-      {
-        "text": "Privacy",
-        "href": "legal/privacy"
-      }
-    ],
-    "vcaa": "VCE® is a registered trademark of the VCAA. KB Study Guides is not affiliated with or endorsed by the VCAA.",
-    "chooser": {
-      "title": "Not sure which to choose?",
-      "items": [
-        {
-          "title": "Year 10",
-          "text": "Year 10 guides are for Year 10 students."
-        },
-        {
-          "title": "VCE Units 1 and 2",
-          "text": "Units 1 and 2 are for Year 11."
-        },
-        {
-          "title": "VCE Units 3 and 4",
-          "text": "Units 3 and 4 are for Year 12 and VCE exam prep."
-        }
-      ]
-    },
-    "meta": {
-      "title": "KB Study Guides: KB Ventures",
-      "description": "KB study guides for Year 10 and VCE students: clear explanations, worked examples, a practice exam with full worked solutions, a revision plan and a one-page summary."
-    }
   },
   "blackCrest": {
     "meta": {

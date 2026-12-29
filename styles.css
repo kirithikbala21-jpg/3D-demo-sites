@@ -816,12 +816,13 @@ body { font-size: clamp(16px, .3vw + 14.6px, 19px); }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; min-height: calc(100svh - var(--nav-h)); padding-block: 0; }
   .hero-stage { width: 100%; max-width: 640px; max-height: calc(100svh - var(--nav-h) - 24px); margin: 0 auto; }
 }
-.hero-intro { max-width: 34ch; font-size: var(--fs-lead); }
+.hero-intro { max-width: 34ch; font-size: var(--fs-lead); text-wrap: balance; }
 .hero-sub { font-size: 16px; }
 
 /* our businesses: the two niches use the whole container, lit brighter, with names that read across the room */
 @media (min-width: 760px) { .niche-row[data-count="2"] { max-width: none; gap: 32px; } }
 .niche-row[data-count="2"] .kb-niche img { aspect-ratio: 14 / 15; }
+.niche-row[data-count="2"] .empty-niche { aspect-ratio: 14 / 15; }
 .niche-row[data-count="2"] .niche-label { gap: 8px; padding-top: 22px; }
 .niche-row[data-count="2"] .niche-name { font-size: clamp(32px, 3vw, 44px); }
 .niche-row[data-count="2"] .niche-line { font-size: 18px; color: var(--text-2); }

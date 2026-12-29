@@ -150,9 +150,10 @@ Every number must be a real commitment, a real price or a real measurement (with
 
 | Brand | Folder | Accent | Hero object | Notes |
 |---|---|---|---|---|
-| **KB Ventures** (parent company) | `kbventures-site/` | Champagne gold `#D4AF37` | A slim plaque of smoked glass and brushed metal with a fine engraved "KB" mark, standing upright on a basalt plinth under one spotlight | Its businesses are shown in a lit niche gallery: KB Study Guides (a printed guide on a stand, using the real covers) and KB Web Designs (the black metal card). "Many businesses. One standard." Brand only, no founder name or photo. |
+| **KB Ventures** (parent company) | `kbventures-site/` | Champagne gold `#D4AF37` | A slim plaque of smoked glass and brushed metal with a fine engraved "KB" mark, standing upright on a basalt plinth under one spotlight | Its businesses are shown in a lit niche gallery: KB Web Designs (the black metal card) and an empty "More coming" niche. "Many businesses. One standard." Brand only, no founder name or photo. |
 | **KB Web Designs** | `black-crest-site/` | Gold `#D4AF37` | A black brushed-titanium member's card with a gold-engraved fine-line crest | Concept sites are shown as lit niches, each holding a phone that displays that concept. Prices: One Page $300, Full Website $700, Care plan $30 a month, Custom by quote. "Premium sites for local businesses." |
-| **KB Study Guides** | its pages in `kbventures-site/` | Deep ivory `#E8DFC8` with a thin gold line | The guides as printed books standing in lit niches, using the real covers as the book cover texture | Prices live in Stripe. Never change prices in the site without the owner. Keep "VCE® is a registered trademark of the VCAA." near anything that says VCE. |
+
+**KB Study Guides was closed on 30 December 2026.** Do not show, link or sell it on any site. Only the legal pages mention it, for past buyers. `/aceguides` sends people to the home page (`_redirects`).
 
 **Client concept and demo sites** (`barber-demo`, `cafe-demo-v2`, `gym-demo`, `plumber-demo`, `salon-demo`, `parts-store-demo`, and any new ones):
 - They belong to their (made-up or real) client's brand, so they keep the client's own colours and fonts.
@@ -162,7 +163,7 @@ Every number must be a real commitment, a real price or a real measurement (with
 **The One Barber is a real shop.** Never show, link, screenshot or mention `the-one-barber-demo` on any other site.
 
 **Keep the sites in sync.** Whenever you change one brand's site, also update everything that shows that brand somewhere else, in the same task:
-- KB Ventures shows KB Web Designs and KB Study Guides in its business gallery. If a KB Web Designs or KB Study Guides logo, hero object, tagline, price, label (PREVIEW or AVAILABLE NOW) or screenshot changes, update the KB Ventures version to match.
+- KB Ventures shows KB Web Designs in its business gallery. If a KB Web Designs logo, hero object, tagline, price, label (PREVIEW or AVAILABLE NOW) or screenshot changes, update the KB Ventures version to match.
 - KB Web Designs shows screenshots of the concept demos. If a demo changes, re-take its screenshots and stills for the KB Web Designs alcoves, case study and showreel.
 - Shared footer details (email, "A KB Ventures company", social links): keep them identical across every site.
 - If you improve a house-style pattern on one site, note it in CLAUDE.md so the other sites can use it too, and tell the owner which sites could get the upgrade next.

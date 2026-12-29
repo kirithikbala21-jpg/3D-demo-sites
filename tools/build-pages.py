@@ -86,7 +86,6 @@ def footer_fallback(P=''):
 <footer class="footer" id="site-footer"><div class="container"><div class="footer-bottom">
   <p>{' &middot; '.join(f'<a href="{h}">{t}</a>' for h, t in links)} &middot; <a href="mailto:{C['email']}">{C['email']}</a></p>
   <p>{E(fill(cfg['footer']['copyright']).replace('{year}', '2026'))}</p>
-  <p>{E(cfg['footer']['vceTrademark'])}</p>
 </div></div></footer>'''
 
 
@@ -180,7 +179,7 @@ def picture(b):
 
 
 def peek(b):
-    """The "See inside" strip: three small previews (study guide covers, or the top of demo websites in a browser frame)."""
+    """The "See inside" strip: three small previews (the top of demo websites in a browser frame)."""
     pv = b.get('previews') or {}
     items = [x for x in pv.get('items', []) if x.get('src')][:3]
     if not items:
@@ -243,7 +242,7 @@ def italic_last(text):
 
 def biz_grid(always_more=False, level='h3'):
     """The businesses as objects in lit niches: hover or focus warms one light and dims the others (CSS, on stills
-    rendered by tools/render-kb.mjs). Each niche is a real link to that business."""
+    kept in img/niches). Each niche is a real link to that business."""
     n = cfg['nav']
     items = []
     for b in cfg['businesses']:
@@ -251,7 +250,7 @@ def biz_grid(always_more=False, level='h3'):
             continue
         live, preview = is_live(b), is_preview(b)
         badge = n['live'] if live else n.get('preview', 'Preview') if preview else n['comingSoon']
-        still = pic(f'img/niches/biz-{ {"kb-study-guides":"aceguides","kb-web-designs":"black-crest"}.get(slug(b.get("shortName") or b["name"]), slug(b.get("shortName") or b["name"]))}', 1120, 1200, '', sizes='(min-width: 760px) 46vw, 92vw')
+        still = pic(f'img/niches/biz-{ {"kb-web-designs":"black-crest"}.get(slug(b.get("shortName") or b["name"]), slug(b.get("shortName") or b["name"]))}', 1120, 1200, '', sizes='(min-width: 760px) 46vw, 92vw')
         if slug(b.get("shortName") or b["name"]) == 'black-crest':
             # the card's own film from the KB Web Designs site, played only while the niche is hovered or focused on a desktop
             still = (f'<span class="niche-media">{still}<video class="niche-video" muted loop playsinline disablepictureinpicture preload="none" '
@@ -558,7 +557,7 @@ home_body = f'''<main id="main">
 
 pages = {}
 pages['index.html'] = page('index.html', 'KB Ventures: many businesses, one standard',
-                           'KB Ventures is a Melbourne company that starts and runs businesses, including KB Study Guides and KB Web Designs.', home_body, 'home',
+                           'KB Ventures is a Melbourne company that starts and runs businesses, including KB Web Designs.', home_body, 'home',
                            first=HERO_PRELOAD, extra='<script type="application/ld+json" id="org-data">' + json.dumps(ld, separators=(',', ':')) + '</script>',
                            scripts=['<script src="main.js" defer></script>', '<script src="signup.js" defer></script>'])
 
@@ -679,186 +678,6 @@ pages['about.html'] = page('about.html', 'About KB Ventures', ab['text'], f'''<m
   </div>
   <div class="container page-end"><a class="pill pill-primary" href="/contact" data-c="about.button">{E(ab['button'])}</a></div>
 </main>''', 'about')
-
-ag = cfg['aceguides']
-
-
-def money(x):
-    return f'${x:.2f}'
-
-
-def sample_files():
-    """Free samples: a guide gets a "Free sample" link only when its key is in aceguides.samples and the PDF is really there."""
-    found = {}
-    for key in ag.get('samples', []):
-        path = ag['samplePath'].replace('{key}', key)
-        if os.path.isfile(os.path.join(SITE_DIR, path)):
-            found[key] = path
-        else:
-            print(f'warning: aceguides.samples lists "{key}" but {path} is missing, so no sample link is shown')
-    return found
-
-
-samples = sample_files()
-# guides listed in aceguides.paused keep their Stripe link in the config but cannot be bought until taken off the list
-paused = set(ag.get('paused', []))
-for key in paused - {x['key'] for g in ag['groups'] for x in g['products']}:
-    print(f'warning: aceguides.paused lists "{key}" but no guide has that key')
-
-
-def action_html(x):
-    who = f'{x["level"]} {x["subject"]}' if x['level'] != 'Bundle' else x['subject']
-    href = ag['notifyHref'].replace('#', '?notify=' + urllib.parse.quote(who) + '#', 1) if '#' in ag['notifyHref'] else ag['notifyHref'] + '?notify=' + urllib.parse.quote(who)
-    notify = (f'<a class="text-btn product-notify" href="{local(href)}">{E(ag["notify"])}<span class="sr-only">: {E(x["subject"])}, {E(x["level"])}</span></a>')
-    buyable = x.get('link') and x['key'] not in paused
-    if x.get('link') and not buyable:
-        action = f'<button class="btn btn-quiet product-soon product-paused" type="button" disabled>{E(ag["pausedLabel"])}</button>' + notify
-    elif buyable:
-        action = (f'<a class="btn btn-gold product-buy" href="{E(x["link"])}" target="_blank" rel="noopener">{E(ag["buy"])}'
-                  f'<span class="sr-only">: {E(x["subject"])}, {E(x["level"])} {E(ag["newTab"])}</span></a>')
-    else:
-        action = f'<button class="btn btn-quiet product-soon" type="button" disabled>{E(ag["comingSoon"])}</button>' + notify
-    if x['key'] in samples:
-        action += (f'<a class="text-btn product-sample" href="{E(samples[x["key"]])}" target="_blank" rel="noopener">{E(ag["sampleLabel"])}'
-                   f'<span class="sr-only">: {E(x["subject"])}, {E(x["level"])} {E(ag["newTab"])}</span></a>')
-    return action, buyable
-
-
-def product_card(x, eager=False):
-    """One guide: a book in its lit niche. Choosing it opens the guide's detail view."""
-    _, buyable = action_html(x)
-    price = f'{money(x["price"])}' if x.get('price') else ''
-    return f'''        <li class="product{'' if buyable else ' is-soon'}" id="{E(x['key'])}">
-          <a class="kb-niche book" href="#d-{E(x['key'])}" data-dialog="d-{E(x['key'])}" aria-haspopup="dialog">
-            {pic(f"img/niches/{x['key']}", 720, 960, '', lazy=not eager, sizes='(min-width: 900px) 22vw, 46vw')}
-            <span class="niche-label"><span class="niche-name product-name">{E(x['subject'])}</span><span class="niche-line"><span class="product-level">{E(x['level'])}</span> &middot; <span class="num">{price}</span></span></span>
-          </a>{sample_link(x)}
-        </li>'''
-
-
-def sample_link(x):
-    """the free sample, right under the guide in the shop (it also sits in the detail view)"""
-    if x['key'] not in samples:
-        return ''
-    return (f'\n          <a class="text-link card-sample" href="{E(samples[x["key"]])}" target="_blank" rel="noopener">{E(ag["sampleLabel"])}'
-            f'<span class="sr-only">: {E(x["subject"])}, {E(x["level"])} {E(ag["newTab"])}</span></a>')
-
-
-def product_detail(x):
-    """The detail view: the cover on one side; level, subject, what is inside, price and the Stripe link on the other."""
-    action, _ = action_html(x)
-    inside = ''.join(f'<li>{E(t)}</li>' for t in ag['inside'])
-    vce = f'<p class="detail-vcaa">{E(ag["vcaa"])}</p>' if 'VCE' in x['level'] else ''
-    cover = f'<img src="{E(x["cover"])}" width="720" height="960" loading="lazy" decoding="async" alt="{E(x.get("coverAlt", ""))}">' if x.get('cover') else ''
-    return f'''  <dialog class="guide-detail" id="d-{E(x['key'])}" aria-labelledby="d-{E(x['key'])}-h">
-    <div class="detail-grid">
-      <div class="detail-object">{cover}</div>
-      <div class="detail-copy">
-        <p class="crumbs">KB Study Guides<span aria-hidden="true">/</span>{E(x['level'])}</p>
-        <h2 class="detail-title" id="d-{E(x['key'])}-h">{italic_last(x['subject'])}</h2>
-        <p class="detail-lead">A printed-quality PDF study guide for {E(x['level'])} {E(x['subject'])}.</p>
-        <p class="facts-label">{E(ag['insideTitle'])}</p>
-        <ul class="facts">{inside}</ul>
-        <p class="detail-price"><span class="num">{money(x['price'])}</span> <small>{E(ag['currency'])}</small></p>
-        <div class="detail-actions">{action}</div>
-        {vce}
-        <a class="text-btn detail-back" href="#{E(x['key'])}" data-close>Back to the collection</a>
-      </div>
-    </div>
-  </dialog>'''
-
-
-BUNDLE_OF = {'bundle-y10': 'Year 10', 'bundle-y11': 'VCE Units 1 and 2', 'bundle-y12': 'VCE Units 3 and 4'}
-
-
-def bundle_saving(x):
-    """What the bundle saves against buying its guides one by one (all of that year's guides, at their own prices)."""
-    guides = [p for g in ag['groups'] if g['title'] == BUNDLE_OF.get(x['key']) for p in g['products']]
-    if not guides:
-        return ''
-    full = round(sum(p['price'] for p in guides), 2)
-    return f'<span class="st-save">Save {money(round(full - x["price"], 2))}</span><span class="st-worth">{len(guides)} guides, {money(full)} bought separately</span>'
-
-
-def bundle_rows(g):
-    rows = []
-    for x in g['products']:
-        action, buyable = action_html(x)
-        rows.append(f'''        <tr class="st-row{'' if buyable else ' is-soon'}" id="{E(x['key'])}">
-          <th scope="row"><span class="st-title">{E(x['subject'])}</span>{bundle_saving(x)}</th>
-          <td class="st-amt"><span class="num">{money(x['price'])}</span> <small>{E(ag['currency'])}</small></td>
-          <td class="st-go">{action}</td>
-        </tr>''')
-    return ''.join(rows)
-
-
-def products_ld():
-    """Product structured data for every guide that can be bought now with a known price."""
-    items = []
-    for g in ag['groups']:
-        for x in g['products']:
-            if not (x.get('link') and x.get('price')):
-                continue
-            name = f'KB Study Guides {x["subject"]} ({x["level"]})'
-            items.append({'@type': 'Product', 'name': name, 'brand': {'@type': 'Brand', 'name': 'KB Study Guides'},
-                          'description': f'{x["subject"]} study guide for {x["level"]} students: ' + ', '.join(i.lower() for i in ag['inside'][:-1]) + ' and ' + ag['inside'][-1].lower() + '.',
-                          'image': SITE + x['cover'] if x.get('cover') else SITE + 'og.jpg',
-                          'offers': {'@type': 'Offer', 'price': f'{x["price"]:.2f}', 'priceCurrency': ag['currency'], 'availability': 'https://schema.org/OutOfStock' if x['key'] in paused else 'https://schema.org/InStock', 'url': x['link']}})
-    return json.dumps({'@context': 'https://schema.org', '@graph': items}, ensure_ascii=False, separators=(',', ':'))
-
-
-# "Look inside before you buy" only shows once at least one sample PDF is really there
-samples_note = (f'  <div class="container shop-samples"><p class="dim" data-c="aceguides.samplesNote">{E(ag["samplesNote"])}</p></div>\n' if samples else '')
-groups_html = []
-for gi, g in enumerate(ag['groups']):
-    gid = re.sub(r'[^a-z0-9]+', '-', g['title'].lower()).strip('-')
-    if all(not x.get('cover') for x in g['products']):  # the bundles: a statement, not a shelf
-        groups_html.append(f'''  <section class="container shop-group shop-bundles" id="{gid}" aria-labelledby="{gid}-h">
-    <h2 class="h2" id="{gid}-h" data-c="aceguides.groups.{gi}.title">{E(g['title'])}</h2>
-    <table class="st-table"><caption class="sr-only">KB Study Guides bundles and prices</caption>
-      <thead><tr><th scope="col">Bundle</th><th scope="col">Price</th><th scope="col"><span class="sr-only">Buy</span></th></tr></thead>
-      <tbody>
-{bundle_rows(g)}
-      </tbody>
-    </table>
-  </section>''')
-        continue
-    groups_html.append(f'''  <section class="container shop-group" id="{gid}" aria-labelledby="{gid}-h">
-    <h2 class="h2" id="{gid}-h" data-c="aceguides.groups.{gi}.title">{E(g['title'])}</h2>
-    <ul class="book-row">
-{chr(10).join(product_card(x, eager=gi == 0) for x in g['products'])}
-    </ul>
-  </section>''')
-inside = ''.join(f'<li data-c="aceguides.inside.{i}">{E(t)}</li>' for i, t in enumerate(ag['inside']))
-chooser = ''.join(f'''
-      <li><strong data-c="aceguides.chooser.items.{i}.title">{E(x['title'])}</strong>: <span data-c="aceguides.chooser.items.{i}.text">{E(x['text'])}</span></li>''' for i, x in enumerate(ag['chooser']['items']))
-policies = ' &middot; '.join(f'<a href="{local(x["href"])}">{E(x["text"])}</a>' for x in ag['policies'])
-pages['aceguides.html'] = page('aceguides.html', ag['meta']['title'], ag['meta']['description'], f'''<main id="main" class="page shop">
-  <div class="container page-head shop-head">
-    <h1 class="page-title" data-c="aceguides.title">{E(ag['title'])}</h1>
-    <p class="lead" data-c="aceguides.lead">{E(ag['lead'])}</p>
-  </div>
-  <nav class="shop-jump" aria-label="Jump to a year"><div class="container"><a href="#year-10">Year 10</a><a href="#vce-units-1-and-2">Units 1&amp;2</a><a href="#vce-units-3-and-4">Units 3&amp;4</a><a href="#bundles">Bundles</a></div></nav>
-{chr(10).join(groups_html)}
-  <div class="container shop-about">
-    <p class="label shop-inside-label" data-c="aceguides.insideTitle">{E(ag['insideTitle'])}</p>
-    <ul class="shop-inside">{inside}</ul>
-
-  </div>
-  <div class="container shop-chooser">
-    <h2 class="shop-chooser-title" data-c="aceguides.chooser.title">{E(ag['chooser']['title'])}</h2>
-    <ul class="principles">{chooser}
-    </ul>
-  </div>
-{samples_note}
-  <div class="container shop-foot">
-    <p class="shop-delivery" data-c="aceguides.delivery">{E(ag['delivery'])}</p>
-    <p>{text_link(local(ag['questionsLink']), 'aceguides.questions', ag['questions'])}</p>
-    <p class="shop-policies">{policies}</p>
-    <p class="shop-vcaa" data-c="aceguides.vcaa">{E(ag['vcaa'])}</p>
-  </div>
-{chr(10).join(product_detail(x) for g in ag['groups'] for x in g['products'] if x.get('cover'))}
-</main>''', 'aceguides', extra=f'<script type="application/ld+json" id="products-data">{products_ld()}</script>')
 
 bc = cfg['blackCrest']
 
@@ -993,7 +812,6 @@ nf_html = head('Page not found: KB Ventures', f"{nf['title']} {nf['text']}", '40
 CREDITS = [
     ('Hero imagery', 'Hero imagery: digital render made for KB Ventures. The plaque is a render of the brand mark, not a photograph of a real object.'),
     ('KB card', 'The KB card in Our businesses is a crop of the KB Web Designs hero render, a digital render made for KB Web Designs.'),
-    ('Guide niches', 'The guides in their lit niches are made by KB Ventures with Three.js, using the real KB Study Guides covers.'),
     ('Concept site previews', 'Screenshots of the six concept sites by KB Web Designs.'),
     ('Typefaces', 'Cormorant Garamond, under the SIL Open Font License, and Switzer by the Indian Type Foundry, under the ITF Free Font License. Both are served from this site.'),
     ('Code libraries', 'Lenis 1.1.18 and Three.js 0.170.0, both under the MIT License and served from this site.'),

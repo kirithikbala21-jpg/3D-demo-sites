@@ -45,7 +45,7 @@
     return box;
   }
   let level = 'h3'; // h2 on pages where the cards come straight after the H1
-  // "See inside": three small previews (study guide covers, or the top of demo websites in a small browser frame)
+  // "See inside": three small previews (the top of demo websites in a small browser frame)
   function peek(b) {
     const pv = b.previews || {};
     const items = (Array.isArray(pv.items) ? pv.items : []).filter((x) => x && local(x.src)).slice(0, 3);
@@ -183,17 +183,6 @@
     window.addEventListener('resize', update);
     update();
   });
-
-  /* ---------- KB Study Guides: each guide opens its detail view (a dialog; Escape closes it, focus returns to the guide) ---------- */
-  $$('[data-dialog]').forEach((a) => a.addEventListener('click', (e) => {
-    const d = document.getElementById(a.dataset.dialog);
-    if (!d || typeof d.showModal !== 'function') return; // without dialog support, #d-key still opens it with CSS
-    e.preventDefault(); d.showModal();
-    d.addEventListener('close', () => a.focus(), { once: true });
-  }));
-  $$('dialog [data-close]').forEach((b) => b.addEventListener('click', (e) => { const d = b.closest('dialog'); if (d && d.open) { e.preventDefault(); d.close(); } }));
-  $$('dialog.guide-detail').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); })); // a click outside the panel
-  { const m = location.hash.match(/^#(d-[\w-]+)$/), d = m && document.getElementById(m[1]); if (d && d.showModal) { history.replaceState(null, '', location.pathname); d.showModal(); } }
 
   /* ---------- FAQ page: filter the questions as you type ---------- */
   const search = $('#faq-search'), none = $('#faq-none');
